@@ -418,7 +418,7 @@ const presentationButtonSchema = Type.Object({
   web_app: Type.Optional(Type.Object({ url: Type.String() })),
   disabled: Type.Optional(Type.Boolean()),
   reusable: Type.Optional(Type.Boolean()),
-  style: Type.Optional(stringEnum(["primary", "secondary", "success", "danger"])),
+  style: Type.Optional(stringEnum(["primary", "success", "danger"])),
 });
 
 const presentationBlockSchema = Type.Object({

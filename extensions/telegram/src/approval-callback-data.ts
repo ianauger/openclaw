@@ -18,7 +18,16 @@ export function rewriteTelegramApprovalDecisionAlias(value: string): string {
   return value.slice(0, -"allow-always".length) + "always";
 }
 
-export function sanitizeTelegramCallbackData(value: string): string | undefined {
+export function sanitizeTelegramCallbackData(value: string): string {
   const rewritten = rewriteTelegramApprovalDecisionAlias(value);
-  return fitsTelegramCallbackData(rewritten) ? rewritten : undefined;
+  if (fitsTelegramCallbackData(rewritten)) {
+    return rewritten;
+  }
+  // Truncate to fit within Telegram's 64-byte callback_data limit
+  let truncated = rewritten;
+  while (Buffer.byteLength(truncated, "utf8") > TELEGRAM_CALLBACK_DATA_MAX_BYTES) {
+    // Remove last character and retry
+    truncated = truncated.slice(0, -1);
+  }
+  return truncated;
 }
